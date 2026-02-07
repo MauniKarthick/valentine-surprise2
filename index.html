@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Love Adventure 💘</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:#ffe6f2;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+padding:20px;
+padding-top:6vh;
+}
+
+.active{
+display:block;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:#ff1493;
+color:white;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+font-size:16px;
+margin:10px;
+}
+
+.big{font-size:35px;}
+
+.emoji{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation: fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+
+#noBtn{position:absolute;}
+
+img{
+max-width:260px;
+border-radius:20px;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+// Emoji Rain
+function rain(){
+let emojis=["💖","🌹","😍","😘","💋","💕","🥰","🤗","🍫","🧸","💌","💞","❤️"];
+for(let i=0;i<60;i++){
+let e=document.createElement("div");
+e.className="emoji";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=3+Math.random()*6+"s";
+document.body.appendChild(e);
+}}
+rain();
+</script>
+
+
+<!-- START -->
+<div id="p1" class="page active">
+<h1 class="big">💌 OUR LOVE JOURNEY 💌</h1>
+
+<p>
+This is not a normal Valentine page…  
+This is a FUN LOVE ADVENTURE made only for YOU 💖  
+You must pass riddles, games, questions and secret paths to reach my heart 😘  
+</p>
+
+<button onclick="next(2)">Enter My Heart</button>
+</div>
+
+
+
+<!-- ROSE DAY -->
+
+<div id="p2" class="page">
+<h2>🌹 Rose Day Riddle</h2>
+
+<p>
+I am red, I smell nice,  
+I express love without voice.  
+Who am I?
+</p>
+
+<input id="r1">
+<button onclick="checkR1()">Answer</button>
+</div>
+
+<div id="p3" class="page">
+<h2>🌹 Honest Question</h2>
+
+<p>
+When you think about me, what comes first?
+</p>
+
+<button onclick="next(4)">Smile</button>
+<button onclick="next(4)">Love</button>
+<button onclick="next(4)">Happiness</button>
+</div>
+
+<div id="p4" class="page">
+<h2>🌹 My Words</h2>
+
+<p>
+Just like a rose spreads fragrance everywhere,  
+you spread happiness in my life.  
+You make my ordinary days special,  
+and my sad days brighter.  
+Thank you for being my favorite person 🌹💖
+</p>
+
+<button onclick="next(5)">Continue Journey</button>
+</div>
+
+
+
+<!-- PROPOSE DAY -->
+
+<div id="p5" class="page">
+<h2>💍 Mind Game</h2>
+
+<p>
+Unscramble the word:  
+<b>“ELOV”</b>
+</p>
+
+<input id="r2">
+<button onclick="checkR2()">Submit</button>
+</div>
+
+<div id="p6" class="page">
+<h2>💍 Deep Question</h2>
+
+<p>
+If we fight, what will you choose?
+</p>
+
+<button onclick="next(7)">Solve Together</button>
+<button onclick="wrong()">Ignore</button>
+<button onclick="wrong()">Stay Angry</button>
+</div>
+
+<div id="p7" class="page">
+<h2>💍 My Proposal</h2>
+
+<p>
+If loving you is a crime,  
+I would happily be guilty forever.  
+I choose you today, tomorrow and always.  
+Not just for Valentine – but for lifetime 💘
+</p>
+
+<button onclick="next(8)">Next</button>
+</div>
+
+
+
+<!-- CHOCOLATE DAY -->
+
+<div id="p8" class="page">
+<h2>🍫 Chocolate Game</h2>
+
+<p>Click chocolates to collect 5 🍫</p>
+
+<p id="ch">0</p>
+
+<button onclick="choco()">🍫</button>
+<button onclick="choco()">🍫</button>
+<button onclick="choco()">🍫</button>
+</div>
+
+<div id="p9" class="page">
+<h2>🍫 Funny Question</h2>
+
+<p>
+If I am chocolate, which one am I?
+</p>
+
+<button onclick="next(10)">Dairy Milk – Sweet</button>
+<button onclick="next(10)">Dark – Strong</button>
+<button onclick="next(10)">All of them 😄</button>
+</div>
+
+<div id="p10" class="page">
+<h2>🍫 Sweet Words</h2>
+
+<p>
+Chocolates are sweet,  
+but you are sweeter.  
+They melt in seconds,  
+but my love for you never melts 🍫💞
+</p>
+
+<button onclick="next(11)">Continue</button>
+</div>
+
+
+
+<!-- TEDDY DAY -->
+
+<div id="p11" class="page">
+<h2>🧸 Observation Game</h2>
+
+<p>Find the different teddy</p>
+
+<button onclick="wrong()">🧸</button>
+<button onclick="wrong()">🧸</button>
+<button onclick="next(12)">🧸💖</button>
+</div>
+
+<div id="p12" class="page">
+<h2>🧸 Cute Question</h2>
+
+<p>
+When you are sad, what do you need?
+</p>
+
+<button onclick="next(13)">My Hug</button>
+<button onclick="next(13)">My Love</button>
+<button onclick="next(13)">Both</button>
+</div>
+
+<div id="p13" class="page">
+<h2>🧸 Teddy Wish</h2>
+
+<p>
+I may not be a real teddy,  
+but I promise to hug you,  
+care for you and comfort you  
+better than any teddy in the world 🥰
+</p>
+
+<button onclick="next(14)">Next</button>
+</div>
+
+
+
+<!-- PROMISE DAY -->
+
+<div id="p14" class="page">
+<h2>🤝 Logic Riddle</h2>
+
+<p>
+What 3 digit number means LOVE?
+</p>
+
+<input id="r3">
+<button onclick="checkR3()">Answer</button>
+</div>
+
+<div id="p15" class="page">
+<h2>🤝 Serious Question</h2>
+
+<p>
+Do you promise to stay with me in my worst days too?
+</p>
+
+<button onclick="next(16)">I Promise</button>
+<button id="noBtn" onmouseover="run()">No</button>
+</div>
+
+<div id="p16" class="page">
+<h2>🤝 My Promise</h2>
+
+<p>
+I promise to respect you,  
+understand you,  
+support you,  
+and love you even when things are hard.  
+You are my forever 💖
+</p>
+
+<button onclick="next(17)">Continue</button>
+</div>
+
+
+
+<!-- HUG DAY -->
+
+<div id="p17" class="page">
+<h2>🤗 Trust Game</h2>
+
+<p>
+Type: “I need your hug”
+</p>
+
+<input id="r4">
+<button onclick="checkR4()">Submit</button>
+</div>
+
+<div id="p18" class="page">
+<h2>🤗 Emotional Question</h2>
+
+<p>
+Whose hug feels safest to you?
+</p>
+
+<button onclick="next(19)">Yours</button>
+<button onclick="next(19)">Only Yours</button>
+</div>
+
+<div id="p19" class="page">
+<h2>🤗 Hug Words</h2>
+
+<p>
+Whenever life becomes heavy,  
+just remember you always have  
+a warm, tight and loving hug  
+waiting from me 🤗💞
+</p>
+
+<button onclick="next(20)">Next</button>
+</div>
+
+
+
+<!-- KISS DAY -->
+
+<div id="p20" class="page">
+<h2>💋 Final Riddle</h2>
+
+<p>
+I start with K, end with S,  
+show love better than words.  
+Who am I?
+</p>
+
+<input id="r5">
+<button onclick="checkR5()">Answer</button>
+</div>
+
+<div id="p21" class="page">
+<h2>💋 Bold Question</h2>
+
+<p>Do you deserve my kiss?</p>
+
+<button onclick="next(22)">Absolutely</button>
+<button id="noBtn" onmouseover="run()">No</button>
+</div>
+
+<div id="p22" class="page">
+<h2>💋 Kiss Wish</h2>
+
+<p>
+A kiss for every tear you cried,  
+for every smile you gave,  
+for every moment you stayed with me.  
+You deserve all my love 😘
+</p>
+
+<button onclick="next(23)">VALENTINE FINAL</button>
+</div>
+
+
+
+<!-- VALENTINE FINAL -->
+
+<div id="p23" class="page">
+<h2>💖 Final Surprise 💖</h2>
+
+<p>
+Upload our photo to unlock  
+your PERSONAL Valentine message
+</p>
+
+<input type="file" accept="image/*" onchange="loadFile(event)">
+<br>
+
+<img id="output"/>
+
+<br>
+<button onclick="next(24)">Open My Heart</button>
+</div>
+
+
+
+<div id="p24" class="page">
+<h2 id="wish"></h2>
+
+<img id="finalImg"/>
+
+<p>
+Take Screenshot NOW 📸  
+And upload as Instagram Story!
+</p>
+
+<a href="https://www.instagram.com" target="_blank">
+<button>Open Instagram</button>
+</a>
+
+<p style="color:red">
+⚠ You MUST upload and tag me!
+</p>
+
+<button onclick="next(25)">Finish Journey</button>
+</div>
+
+
+
+<!-- THANK YOU -->
+
+<div id="p25" class="page">
+<h1>Thank You My Love 💞</h1>
+
+<p>
+Thank you for playing my silly games,  
+answering my riddles,  
+being patient with my craziness,  
+and making my life more colorful and happy.  
+
+Out of millions of people,  
+I found YOU – and that is my luck.  
+</p>
+
+<h3>
+You are not just my Valentine,  
+you are my happiness 😘
+</h3>
+</div>
+
+
+
+<script>
+
+function next(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById("p"+n).classList.add('active');
+}
+
+function wrong(){
+alert("Wrong answer 😄 Try again!");
+}
+
+function run(){
+let b=document.getElementById("noBtn");
+b.style.left=Math.random()*80+"vw";
+b.style.top=Math.random()*70+"vh";
+}
+
+// RIDDLES
+function checkR1(){
+if(document.getElementById("r1").value.toLowerCase()=="rose")
+next(3);
+else wrong();
+}
+
+function checkR2(){
+if(document.getElementById("r2").value.toUpperCase()=="LOVE")
+next(6);
+else wrong();
+}
+
+let c=0;
+function choco(){
+c++;
+document.getElementById("ch").innerHTML=c;
+if(c>=5) next(9);
+}
+
+function checkR3(){
+if(document.getElementById("r3").value=="143")
+next(15);
+else wrong();
+}
+
+function checkR4(){
+if(document.getElementById("r4").value=="I need your hug")
+next(18);
+else wrong();
+}
+
+function checkR5(){
+if(document.getElementById("r5").value.toLowerCase()=="kiss")
+next(21);
+else wrong();
+}
+
+// IMAGE UPLOAD
+function loadFile(event){
+let img=document.getElementById('output');
+img.src=URL.createObjectURL(event.target.files[0]);
+
+document.getElementById("wish").innerHTML=
+"💖 Happy Valentine’s Day My Love 💖";
+
+document.getElementById("finalImg").src=img.src;
+}
+
+</script>
+
+</body>
+</html>
